@@ -16,6 +16,9 @@ val releaseSigning = signingPropsFile.exists()
         && listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all { signingProps.getProperty(it) != null }
 
 android {
+    androidResources {
+        generateLocaleConfig = true
+    }
     namespace = "com.aaronroberts.naturesmusic"
     compileSdk = 36
 
@@ -23,8 +26,8 @@ android {
         applicationId = "com.aaronroberts.naturesmusic"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.8.1"
+        versionCode = 4
+        versionName = "1.8.2"
     }
 
     signingConfigs {
@@ -43,7 +46,8 @@ android {
             if (releaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
